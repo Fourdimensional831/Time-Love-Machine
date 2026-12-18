@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe9ef">
+  <title>Time&amp;&amp;Love Machine</title>
+  <link rel="icon" href="assets/heart.svg">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="photos.js?v=7"></script>
+  <script defer src="journal.js?v=4"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="heart" viewBox="0 0 32 32"><path d="M16 29C11 26 1 18 1 10A8 8 0 0 1 16 6A8 8 0 0 1 31 10C31 18 21 26 16 29"/></symbol>
+      <symbol id="spark" viewBox="0 0 32 40"><path d="M16 0Q18 18 32 20Q18 22 16 40Q14 22 0 20Q14 18 16 0"/></symbol>
+      <symbol id="camera" viewBox="0 0 60 50">
+        <path d="M10 12H16Q19 12 21 6Q22 4 25 4H35Q38 4 39 6Q41 12 44 12H50Q57 12 57 20V38Q57 46 49 46H11Q3 46 3 38V20Q3 12 10 12Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <circle cx="48" cy="20" r="2.2" fill="currentColor"/>
+        <use href="#heart" x="19" y="17" width="22" height="22" fill="currentColor"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 76 42"><path d="M3 4Q20 44 71 23m-16-6 17 6-11 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div id="rain" aria-hidden="true"></div>
+  <main>
+    <section id="cover" lang="en">
+      <header>
+        <h1>Time <span>&amp;&amp;</span> Love Machine</h1>
+        <div class="date"><time datetime="2026-09-20T22:19:00+08:00" title="北京时间 UTC+8">Since September 20, 2026 · 22:19</time></div>
+      </header>
+      <div class="timer" role="timer" aria-label="Time together">
+        <div><b>00</b>days</div><div><b>00</b>hours</div><div><b>00</b>minutes</div><div><b>00</b>seconds</div>
+      </div>
+      <div class="scene">
+        <svg class="frame" viewBox="0 0 400 355" role="img" aria-label="跳动的红色爱心">
+          <path fill="#e73755" d="M200 64 C149 -25 11 -3 11 112 C11 202 113 290 186 341 Q200 351 214 341 C287 290 389 202 389 112 C389 -3 251 -25 200 64Z"/>
+        </svg>
+        <button type="button" class="friend left" aria-label="Lumei"><span></span></button>
+        <button type="button" class="friend right" aria-label="Lulu"><span></span></button>
+        <div class="name left">Lumei<svg><use href="#arrow"/></svg></div>
+        <div class="name right">Lulu<svg><use href="#arrow"/></svg></div>
+        <svg class="between" viewBox="0 0 65 60" aria-hidden="true">
+          <use href="#heart" x="16" y="12" width="34" height="34" fill="#f0809c" transform="rotate(-9 33 29)"/>
+          <path d="M3 12l7 6M22 2l1 6M61 11l-6 6" stroke="#fa9aab" stroke-linecap="round" stroke-width="3"/>
+        </svg>
+        <svg class="twinkle first" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="twinkle second" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="twinkle third" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="twinkle fourth" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+    </section>
+    <section id="album" hidden>
+      <a class="back" href="#cover" aria-label="返回封面">← <span>cover</span></a>
+      <h1 id="category" tabindex="-1" lang="en"></h1>
+      <div id="sheets"></div>
+    </section>
+  </main>
+  <div id="edge" aria-hidden="true"></div>
+  <button id="tab" aria-label="打开相册目录" aria-expanded="false" aria-controls="drawer">
+    <svg width="22" height="20" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 3H22M2 10H22M2 17H16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>journals</span>
+    <svg width="17" height="17" aria-hidden="true"><use href="#heart"/></svg>
+  </button>
+  <dialog id="drawer" aria-labelledby="journals">
+    <button class="close" aria-label="收起目录">×</button>
+    <h2 id="journals">love journals</h2>
+    <nav lang="en">
+      <a href="#loves">loves</a><a href="#arguments">arguments</a>
+      <a href="#trips">trips</a><a href="#foods">foods</a>
+      <a href="#movies">movies</a><a href="#future">future..</a>
+    </nav>
+  </dialog>
+  <dialog id="viewer" aria-label="照片预览">
+    <button class="close" aria-label="关闭预览">×</button>
+    <div class="stage"><img alt=""></div>
+    <div class="controls">
+      <button class="prev" aria-label="上一张">‹</button>
+      <output aria-live="polite"></output>
+      <button class="next" aria-label="下一张">›</button>
+    </div>
+  </dialog>
+</body>
+</html>
